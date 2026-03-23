@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== START SCREEN ========== -->
+  <div id="start-screen" class="overlay active">
+    <div class="overlay-card">
+      <div class="logo-wrap">
+        <div class="logo-snake">
+          <span class="seg s1"></span>
+          <span class="seg s2"></span>
+          <span class="seg s3"></span>
+          <span class="seg s4"></span>
+          <span class="seg s5 head"></span>
+        </div>
+      </div>
+      <h1 class="game-title">SNAKE</h1>
+      <p class="subtitle">Navigate. Eat. Survive.</p>
+      <div class="hi-score-display">
+        <span class="label">BEST</span>
+        <span id="start-hi-score">0</span>
+      </div>
+      <button id="start-btn" class="btn btn-primary">PLAY GAME</button>
+      <div class="controls-hint">
+        <span>↑ ↓ ← →</span> to move &nbsp;|&nbsp; <span>P</span> to pause
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== GAME OVER SCREEN ========== -->
+  <div id="gameover-screen" class="overlay">
+    <div class="overlay-card gameover-card">
+      <div class="gameover-icon">✕</div>
+      <h2 class="gameover-title">GAME OVER</h2>
+      <div class="score-result">
+        <div class="result-row">
+          <span class="label">SCORE</span>
+          <span id="final-score">0</span>
+        </div>
+        <div class="result-row">
+          <span class="label">BEST</span>
+          <span id="final-hi-score">0</span>
+        </div>
+      </div>
+      <button id="restart-btn" class="btn btn-primary">PLAY AGAIN</button>
+      <button id="menu-btn" class="btn btn-secondary">MAIN MENU</button>
+    </div>
+  </div>
+
+  <!-- ========== MAIN GAME ========== -->
+  <div id="game-wrapper">
+    <div id="game-card">
+
+      <!-- Header -->
+      <header class="game-header">
+        <div class="score-box">
+          <span class="label">SCORE</span>
+          <span id="score">0</span>
+        </div>
+        <div class="title-box">
+          <span class="game-badge">SNAKE</span>
+        </div>
+        <div class="score-box">
+          <span class="label">BEST</span>
+          <span id="hi-score">0</span>
+        </div>
+      </header>
+
+      <!-- Canvas -->
+      <div id="canvas-wrap">
+        <canvas id="game-canvas"></canvas>
+        <!-- Pause overlay on canvas -->
+        <div id="pause-overlay">
+          <div class="pause-icon">⏸</div>
+          <p>PAUSED</p>
+        </div>
+      </div>
+
+      <!-- Controls bar -->
+      <div class="controls-bar">
+        <button id="pause-btn" class="ctrl-btn" title="Pause (P)">⏸ PAUSE</button>
+        <div class="speed-indicator">
+          <span class="label">SPD</span>
+          <div class="speed-pips" id="speed-pips">
+            <span class="pip"></span><span class="pip"></span>
+            <span class="pip"></span><span class="pip"></span>
+            <span class="pip"></span>
+          </div>
+        </div>
+        <button id="sound-btn" class="ctrl-btn" title="Toggle Sound">🔊 SOUND</button>
+      </div>
+
+      <!-- Mobile D-Pad -->
+      <div id="dpad">
+        <div class="dpad-row">
+          <button class="dpad-btn" data-dir="UP">▲</button>
+        </div>
+        <div class="dpad-row dpad-mid">
+          <button class="dpad-btn" data-dir="LEFT">◀</button>
+          <div class="dpad-center"></div>
+          <button class="dpad-btn" data-dir="RIGHT">▶</button>
+        </div>
+        <div class="dpad-row">
+          <button class="dpad-btn" data-dir="DOWN">▼</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
