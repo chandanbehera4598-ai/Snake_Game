@@ -1,0 +1,1 @@
+This is a simple Snake Game developed using HTML, CSS, and JavaScript. The player controls a snake that moves around the screen to eat food and increase its length. The game becomes more challenging as the snake grows.
